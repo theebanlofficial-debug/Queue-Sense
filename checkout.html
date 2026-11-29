@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — QueueSense</title>
+  <meta name="description" content="Add your pickup details and pay securely with Razorpay.">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Checkout</span>
+        <h1>Almost there</h1>
+        <p>Add your pickup details, then pay securely. Your food is prepared once payment is verified.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:6px">
+      <div class="container">
+        <div class="steps" aria-label="Checkout progress">
+          <div class="step done"><span class="step-num">1</span> Cart</div>
+          <span class="step-divider"></span>
+          <div class="step active"><span class="step-num">2</span> Details</div>
+          <span class="step-divider"></span>
+          <div class="step"><span class="step-num">3</span> Payment</div>
+        </div>
+
+        <div id="checkoutContent">
+          <div class="checkout-layout">
+            <form id="checkoutForm" novalidate>
+              <div class="panel">
+                <div class="panel-head"><h2>Pickup details</h2></div>
+                <div class="panel-body">
+                  <div id="checkoutAlert" style="margin-bottom:18px"></div>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <label for="customerName">Full name</label>
+                      <input class="input" id="customerName" name="name" type="text" maxlength="80" autocomplete="name" placeholder="e.g. Ananya Sharma">
+                      <span class="error-text" id="nameError"></span>
+                    </div>
+                    <div class="field span-2">
+                      <label for="customerPhone">Mobile number</label>
+                      <div class="input-icon">
+                        <span data-icon="phone" data-size="17"></span>
+                        <input class="input" id="customerPhone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number">
+                      </div>
+                      <span class="hint">Used to verify your order at the pickup counter.</span>
+                      <span class="error-text" id="phoneError"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-top:20px">
+                <div class="panel-head"><h2>Payment method</h2></div>
+                <div class="panel-body">
+                  <label class="payment-option" for="paymentRazorpay">
+                    <input type="radio" id="paymentRazorpay" name="paymentMethod" value="razorpay" checked>
+                    <div style="flex:1">
+                      <div class="pay-title">Razorpay secure checkout <span class="test-pill">Test mode</span></div>
+                      <div class="pay-sub">UPI, cards, netbanking and wallets. Payment opens in Razorpay's secure window.</div>
+                    </div>
+                    <span style="color:var(--primary)" data-icon="creditCard" data-size="22"></span>
+                  </label>
+                  <div class="secure-badges">
+                    <span data-icon="lock" data-size="13">Encrypted checkout</span>
+                    <span data-icon="shield" data-size="13">Server-side signature verification</span>
+                    <span data-icon="checkCircle" data-size="13">Order created after validation</span>
+                  </div>
+                  <div id="paymentsNotice" style="margin-top:16px"></div>
+                  <button class="btn btn-primary btn-block btn-lg" id="payButton" type="submit" style="margin-top:18px">
+                    <span data-icon="lock" data-size="16"></span> Pay securely
+                  </button>
+                  <div class="secure-note"><span data-icon="lock" data-size="12"></span> Card details are entered only on Razorpay. QueueSense never stores them.</div>
+                </div>
+              </div>
+            </form>
+
+            <aside class="panel side-sticky">
+              <div class="panel-head">
+                <h2 class="summary-title">Order summary</h2>
+                <a class="link-arrow" href="cart.html" style="font-size:12.5px">Edit cart</a>
+              </div>
+              <div class="panel-body" id="checkoutSummary">
+                <div class="skeleton" style="height:18px;width:70%;margin-bottom:14px"></div>
+                <div class="skeleton" style="height:18px;width:50%;margin-bottom:22px"></div>
+                <div class="skeleton" style="height:38px"></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <div class="auth-gate hidden" id="paymentOverlay" aria-live="assertive">
+    <div class="auth-gate-inner">
+      <div class="loader-ring"></div>
+      <h3 id="overlayTitle" style="font-size:18px;letter-spacing:-.02em">Verifying your payment…</h3>
+      <p id="overlayText" style="margin-top:6px">Please keep this page open while we confirm the transaction with Razorpay.</p>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/checkout.js"></script>
+</body>
+</html>

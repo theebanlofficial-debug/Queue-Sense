@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — QueueSense Admin</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="admin-body" data-admin-page="dashboard" data-admin-title="Dashboard">
+  <div id="authGate" class="auth-gate" role="status" aria-live="polite">
+    <div class="auth-gate-inner">
+      <div class="loader-ring"></div>
+      <p>Checking your admin session…</p>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <header class="topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <div class="page-title-row">
+          <div>
+            <h2>Today at a glance</h2>
+            <p id="dashDate">Loading today’s numbers…</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="refreshDashboard">
+              <span data-icon="refresh" data-size="15"></span> Refresh
+            </button>
+            <a class="btn btn-primary btn-sm" href="add-food.html">
+              <span data-icon="plus" data-size="15"></span> Add food
+            </a>
+          </div>
+        </div>
+
+        <div id="dashAlert"></div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="s-icon"><span data-icon="receipt" data-size="19"></span></div>
+            </div>
+            <div class="stat-label">Total orders</div>
+            <div class="stat-value" id="statTotalOrders">—</div>
+            <div class="stat-sub">All time</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="s-icon"><span data-icon="clock" data-size="19"></span></div>
+            </div>
+            <div class="stat-label">Today’s orders</div>
+            <div class="stat-value" id="statTodayOrders">—</div>
+            <div class="stat-sub">Since midnight IST</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="s-icon"><span data-icon="wallet" data-size="19"></span></div>
+            </div>
+            <div class="stat-label">Total revenue</div>
+            <div class="stat-value" id="statRevenue">—</div>
+            <div class="stat-sub up"><span data-icon="shield" data-size="12"></span> Verified payments only</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="s-icon"><span data-icon="utensils" data-size="19"></span></div>
+            </div>
+            <div class="stat-label">Available items</div>
+            <div class="stat-value" id="statAvailable">—</div>
+            <div class="stat-sub">On the live menu</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="s-icon"><span data-icon="timer" data-size="19"></span></div>
+            </div>
+            <div class="stat-label">Pending orders</div>
+            <div class="stat-value" id="statPending">—</div>
+            <div class="stat-sub">Awaiting completion</div>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <section class="chart-card">
+            <div class="chart-head">
+              <h3>Sales — last 7 days</h3>
+              <span>Paid orders · Asia/Kolkata</span>
+            </div>
+            <div class="chart-body" style="height:240px">
+              <canvas id="salesChart" role="img" aria-label="Line chart of daily paid sales over the last seven days"></canvas>
+            </div>
+            <div class="chart-legend" style="padding:0 20px 18px">
+              <span><span class="legend-dot" style="background:#2563FF"></span> Verified sales (₹)</span>
+            </div>
+          </section>
+
+          <section class="chart-card">
+            <div class="chart-head">
+              <h3>Order status</h3>
+              <span id="statusCaption">All orders</span>
+            </div>
+            <div class="chart-body" style="height:240px">
+              <canvas id="statusChart" role="img" aria-label="Doughnut chart of orders by status"></canvas>
+            </div>
+            <div class="chart-legend" id="statusLegend" style="padding:0 20px 18px"></div>
+          </section>
+        </div>
+
+        <section class="table-card">
+          <div class="table-toolbar">
+            <strong class="table-title">Recent orders</strong>
+            <span class="table-meta" id="recentMeta"></span>
+            <a class="btn btn-ghost btn-sm" href="orders.html">View all <span data-icon="arrowRight" data-size="14"></span></a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bill no.</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Placed</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrders">
+                <tr><td colspan="7" class="table-empty">Loading recent orders…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/dashboard.js"></script>
+</body>
+</html>

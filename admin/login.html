@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin sign in — QueueSense</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-side">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.5 2.5v13.2l-2.5-1.7-2.5 1.7-2.5-1.7-2.5 1.7-2.5-1.7V5.5Z"/>
+              <path d="M8.5 8h7M8.5 11.5h4.5"/>
+            </svg>
+          </span>
+          <span>QueueSense<small>Smart food court</small></span>
+        </a>
+
+        <div class="auth-hero-copy">
+          <span class="eyebrow on-dark" style="margin-top:44px">Admin console</span>
+          <h1>Run the counter with clarity.</h1>
+          <p>Manage the live menu, follow every order from placed to pickup, and keep every payment verified — from one dashboard.</p>
+          <ul class="auth-features">
+            <li><span class="f-icon" data-icon="receipt" data-size="16"></span> Live order queue with one-click status updates</li>
+            <li><span class="f-icon" data-icon="utensils" data-size="16"></span> Full menu control with image uploads</li>
+            <li><span class="f-icon" data-icon="shield" data-size="16"></span> Server-verified Razorpay payments</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="auth-side-foot">
+        <span data-icon="lock" data-size="13"></span> Protected by Supabase Auth and row-level security
+      </div>
+
+      <div class="auth-photo" aria-hidden="true">
+        <img src="../assets/food/burger.jpg" alt="">
+      </div>
+    </aside>
+
+    <div class="auth-form-wrap">
+      <div class="auth-card">
+        <a class="back-link" href="../index.html"><span data-icon="arrowLeft" data-size="14"></span> Back to storefront</a>
+        <h2>Admin sign in</h2>
+        <p>Use the admin account provisioned in your Supabase project.</p>
+
+        <div id="loginAlert" style="margin-bottom:18px"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="adminEmail">Email address</label>
+              <div class="input-icon">
+                <span data-icon="mail" data-size="17"></span>
+                <input class="input" id="adminEmail" type="email" autocomplete="username" placeholder="admin@queuesense.com">
+              </div>
+              <span class="error-text" id="emailError"></span>
+            </div>
+
+            <div class="field">
+              <label for="adminPassword">Password</label>
+              <div class="input-icon">
+                <span data-icon="lock" data-size="17"></span>
+                <input class="input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password" style="padding-right:46px">
+                <button class="password-toggle" type="button" id="togglePassword" aria-label="Show password">
+                  <span data-icon="eye" data-size="17"></span>
+                </button>
+              </div>
+              <span class="error-text" id="passwordError"></span>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="loginButton">
+              <span data-icon="shield" data-size="17"></span> Sign in to dashboard
+            </button>
+          </div>
+        </form>
+
+        <div class="auth-foot">
+          <span>Admin access only</span>
+          <a class="link-arrow" href="../menu.html" style="font-size:12.5px">Customer menu <span data-icon="arrowRight" data-size="13"></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/login.js"></script>
+</body>
+</html>

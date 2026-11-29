@@ -1,0 +1,17 @@
+{
+  "name": "queuesense",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QueueSense - Smart POS and online food ordering system for food courts",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}

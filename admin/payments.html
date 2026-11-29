@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payments — QueueSense Admin</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="admin-body" data-admin-page="payments" data-admin-title="Payments">
+  <div id="authGate" class="auth-gate" role="status" aria-live="polite">
+    <div class="auth-gate-inner">
+      <div class="loader-ring"></div>
+      <p>Checking your admin session…</p>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <header class="topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <div class="page-title-row">
+          <div>
+            <h2>Payment records</h2>
+            <p>Every row below was created by the server after Razorpay verification. Card data is never stored.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="paymentsRefresh">
+              <span data-icon="refresh" data-size="15"></span> Refresh
+            </button>
+            <button class="btn btn-primary btn-sm" type="button" id="exportPayments">
+              <span data-icon="download" data-size="15"></span> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div id="paymentsAlert"></div>
+
+        <div class="summary-strip">
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="wallet" data-size="18"></span></div>
+            <div><span>Collected (paid)</span><strong id="payStatCollected">—</strong></div>
+          </div>
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="clock" data-size="18"></span></div>
+            <div><span>Today’s collection</span><strong id="payStatToday">—</strong></div>
+          </div>
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="cards" data-size="18"></span></div>
+            <div><span>Payment records</span><strong id="payStatCount">—</strong></div>
+          </div>
+        </div>
+
+        <section class="table-card">
+          <div class="table-toolbar">
+            <div class="search-field">
+              <span data-icon="search" data-size="16"></span>
+              <input class="input" type="search" id="paymentSearch" placeholder="Bill, name or transaction ref…" autocomplete="off">
+            </div>
+            <select class="select" id="paymentMethodFilter" aria-label="Filter by payment method">
+              <option value="all">All methods</option>
+              <option value="razorpay">Razorpay</option>
+              <option value="card">Card</option>
+              <option value="upi">UPI</option>
+              <option value="netbanking">Netbanking</option>
+              <option value="wallet">Wallet</option>
+            </select>
+            <select class="select" id="paymentStatusFilter" aria-label="Filter by payment status">
+              <option value="all">All statuses</option>
+              <option value="PAID">Paid</option>
+              <option value="PENDING">Pending</option>
+              <option value="FAILED">Failed</option>
+              <option value="REFUNDED">Refunded</option>
+            </select>
+            <select class="select" id="paymentRange" aria-label="Filter by date">
+              <option value="today">Today</option>
+              <option value="7d">Last 7 days</option>
+              <option value="all" selected>All time</option>
+            </select>
+            <span class="table-meta" id="paymentsMeta">Loading…</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bill no.</th>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Transaction ref</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="paymentRows">
+                <tr><td colspan="7" class="table-empty">Loading payments…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span id="paymentsFoot">Only server-verified payments are shown.</span>
+            <a class="back-link" href="orders.html">Open order queue <span data-icon="arrowRight" data-size="13"></span></a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/payments.js"></script>
+</body>
+</html>

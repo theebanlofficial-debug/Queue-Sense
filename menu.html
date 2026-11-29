@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — QueueSense</title>
+  <meta name="description" content="Browse the live QueueSense food court menu. Filter by category, veg or non-veg, and order online.">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="menu">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Live menu</span>
+        <h1>What are you craving today?</h1>
+        <p>Every dish is prepared to order at the counter. Prices include applicable taxes at checkout.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:10px">
+      <div class="container">
+        <div class="filter-panel">
+          <div class="filter-row">
+            <div class="search-field">
+              <span data-icon="search" data-size="18"></span>
+              <label class="sr-only" for="menuSearch">Search the menu</label>
+              <input class="input" id="menuSearch" type="search" placeholder="Search dishes, e.g. biryani, pasta…" autocomplete="off">
+            </div>
+            <label class="sr-only" for="sortSelect">Sort menu</label>
+            <select class="select select-compact" id="sortSelect">
+              <option value="recommended">Recommended</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+          <div class="filter-row">
+            <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
+          </div>
+          <div class="filter-row filter-bottom">
+            <div class="segmented" id="dietFilter" role="group" aria-label="Diet preference">
+              <button type="button" class="active" data-diet="all">All</button>
+              <button type="button" data-diet="veg">Veg</button>
+              <button type="button" data-diet="nonveg">Non-veg</button>
+            </div>
+            <label class="checkline">
+              <input type="checkbox" id="availableOnly">
+              Available only
+            </label>
+            <span class="results-count" id="resultCount"></span>
+            <button class="btn btn-ghost btn-sm" type="button" id="clearFilters">Clear filters</button>
+          </div>
+        </div>
+
+        <div id="menuError"></div>
+        <div class="food-grid" id="menuGrid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="assets/js/menu.js"></script>
+</body>
+</html>

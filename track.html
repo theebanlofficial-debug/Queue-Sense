@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track your order — QueueSense</title>
+  <meta name="description" content="Follow your QueueSense order from placed to ready with your bill number.">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="track">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Live order tracking</span>
+        <h1>Where is my food?</h1>
+        <p>Enter the bill number and mobile number used at checkout to see the latest status.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:6px">
+      <div class="container">
+        <div class="panel" style="max-width:920px;margin:0 auto">
+          <div class="panel-body">
+            <form id="trackForm" class="track-search" novalidate>
+              <div class="field">
+                <label for="trackBill">Bill number</label>
+                <div class="input-icon">
+                  <span data-icon="receipt" data-size="17"></span>
+                  <input class="input" id="trackBill" type="text" placeholder="QS-20261129-0001" maxlength="24" autocomplete="off" spellcheck="false">
+                </div>
+                <span class="error-text" id="billError"></span>
+              </div>
+              <div class="field">
+                <label for="trackPhone">Mobile number</label>
+                <div class="input-icon">
+                  <span data-icon="phone" data-size="17"></span>
+                  <input class="input" id="trackPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel-national">
+                </div>
+                <span class="error-text" id="phoneError"></span>
+              </div>
+              <button class="btn btn-primary btn-lg" type="submit" id="trackSubmit">
+                <span data-icon="search" data-size="17"></span> Track order
+              </button>
+            </form>
+            <p class="text-xs text-muted" style="margin-top:12px">Both details must match the order. Bill numbers start with <strong>QS-</strong>.</p>
+          </div>
+        </div>
+
+        <div id="trackResult" style="max-width:920px;margin:24px auto 0" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="assets/js/track.js"></script>
+</body>
+</html>

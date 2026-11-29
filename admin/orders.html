@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders — QueueSense Admin</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="admin-body" data-admin-page="orders" data-admin-title="Orders">
+  <div id="authGate" class="auth-gate" role="status" aria-live="polite">
+    <div class="auth-gate-inner">
+      <div class="loader-ring"></div>
+      <p>Checking your admin session…</p>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <header class="topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <div class="page-title-row">
+          <div>
+            <h2>Order queue</h2>
+            <p>Follow every bill from placed to pickup. Status advances are limited to the next kitchen step.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="ordersRefresh">
+              <span data-icon="refresh" data-size="15"></span> Refresh
+            </button>
+          </div>
+        </div>
+
+        <div id="ordersAlert"></div>
+
+        <div class="summary-strip">
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="receipt" data-size="18"></span></div>
+            <div><span>Active orders</span><strong id="ordersStatActive">—</strong></div>
+          </div>
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="clock" data-size="18"></span></div>
+            <div><span>Today’s orders</span><strong id="ordersStatToday">—</strong></div>
+          </div>
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="chef" data-size="18"></span></div>
+            <div><span>Ready for pickup</span><strong id="ordersStatReady">—</strong></div>
+          </div>
+        </div>
+
+        <section class="table-card">
+          <div class="table-toolbar">
+            <div class="search-field">
+              <span data-icon="search" data-size="16"></span>
+              <input class="input" type="search" id="orderSearch" placeholder="Bill no., name or phone…" autocomplete="off">
+            </div>
+            <select class="select" id="orderStatusFilter" aria-label="Filter by order status">
+              <option value="all">All statuses</option>
+              <option value="PLACED">Placed</option>
+              <option value="CONFIRMED">Confirmed</option>
+              <option value="PREPARING">Preparing</option>
+              <option value="READY">Ready</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+            <select class="select" id="orderPaymentFilter" aria-label="Filter by payment status">
+              <option value="all">All payments</option>
+              <option value="PAID">Paid</option>
+              <option value="PENDING">Pending</option>
+              <option value="FAILED">Failed</option>
+              <option value="REFUNDED">Refunded</option>
+            </select>
+            <select class="select" id="orderRange" aria-label="Filter by date">
+              <option value="today">Today</option>
+              <option value="7d">Last 7 days</option>
+              <option value="all" selected>All time</option>
+            </select>
+            <span class="table-meta" id="ordersMeta">Loading…</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bill no.</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th style="text-align:right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ordersRows">
+                <tr><td colspan="9" class="table-empty">Loading orders…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/orders.js"></script>
+</body>
+</html>

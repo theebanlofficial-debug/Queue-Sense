@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu management — QueueSense Admin</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="admin-body" data-admin-page="menu" data-admin-title="Menu management">
+  <div id="authGate" class="auth-gate" role="status" aria-live="polite">
+    <div class="auth-gate-inner">
+      <div class="loader-ring"></div>
+      <p>Checking your admin session…</p>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <header class="topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <div class="page-title-row">
+          <div>
+            <h2>Menu items</h2>
+            <p>Add, edit and pause dishes. Every change appears on the customer site immediately.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-primary btn-sm" href="add-food.html">
+              <span data-icon="plus" data-size="15"></span> Add food
+            </a>
+          </div>
+        </div>
+
+        <div id="menuAlert"></div>
+
+        <div class="summary-strip">
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="utensils" data-size="18"></span></div>
+            <div><span>Total items</span><strong id="menuStatTotal">—</strong></div>
+          </div>
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="checkCircle" data-size="18"></span></div>
+            <div><span>Available now</span><strong id="menuStatAvailable">—</strong></div>
+          </div>
+          <div class="mini-stat">
+            <div class="m-icon"><span data-icon="clock" data-size="18"></span></div>
+            <div><span>Paused</span><strong id="menuStatHidden">—</strong></div>
+          </div>
+        </div>
+
+        <section class="table-card">
+          <div class="table-toolbar">
+            <div class="search-field">
+              <span data-icon="search" data-size="16"></span>
+              <input class="input" type="search" id="menuSearch" placeholder="Search dishes…" autocomplete="off">
+            </div>
+            <select class="select" id="menuCategory" aria-label="Filter by category">
+              <option value="">All categories</option>
+            </select>
+            <select class="select" id="menuAvailability" aria-label="Filter by availability">
+              <option value="all">All availability</option>
+              <option value="available">Available</option>
+              <option value="hidden">Paused</option>
+            </select>
+            <span class="table-meta" id="menuMeta">Loading…</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Food item</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Type</th>
+                  <th>Availability</th>
+                  <th>Updated</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menuRows">
+                <tr><td colspan="7" class="table-empty">Loading menu…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/menu.js"></script>
+</body>
+</html>

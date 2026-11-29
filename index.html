@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QueueSense — Smart food court ordering</title>
+  <meta name="description" content="Order food online from your campus food court. Browse the live menu, pay securely with Razorpay and skip the queue.">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Smart ordering for campus food courts</span>
+          <h1 class="hero-title">Delicious Food,<br><span class="accent">Just a Few Clicks Away.</span></h1>
+          <p class="hero-sub">Explore your favourite food, order online, and enjoy a faster food court experience.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="menu.html">Explore Menu <span data-icon="arrowRight" data-size="17"></span></a>
+            <a class="btn btn-outline btn-lg" href="track.html"><span data-icon="receipt" data-size="17"></span> Track an order</a>
+          </div>
+          <ul class="hero-points">
+            <li><span data-icon="checkCircle" data-size="16"></span> Live order tracking</li>
+            <li><span data-icon="lock" data-size="16"></span> Secure online payment</li>
+            <li><span data-icon="timer" data-size="16"></span> No queue, no waiting</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="hero-photo-main">
+            <img src="assets/food/pizza.jpg" alt="" width="400" height="400">
+          </div>
+          <div class="hero-photo-small">
+            <img src="assets/food/burger.jpg" alt="" width="156" height="156">
+          </div>
+          <div class="hero-chip hero-chip-order">
+            <span class="chip-icon" data-icon="timer" data-size="17"></span>
+            <div>Order ready<small>in ~15 minutes</small></div>
+          </div>
+          <div class="hero-chip hero-chip-rating">
+            <span class="chip-icon" data-icon="star" data-size="17"></span>
+            <div>4.9 rating<small>2,400+ food court orders</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-icon" data-icon="chef" data-size="20"></span>
+            <div><strong>Fresh daily</strong><span>Made-to-order kitchen</span></div>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-icon" data-icon="timer" data-size="20"></span>
+            <div><strong>~15 minutes</strong><span>Average pickup time</span></div>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-icon" data-icon="shield" data-size="20"></span>
+            <div><strong>Verified payments</strong><span>Razorpay secure checkout</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight" id="popular">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Fresh from the kitchen</span>
+            <h2 class="section-title">Crowd favourites</h2>
+            <p class="section-sub" id="popularCount">Loaded straight from the live menu.</p>
+          </div>
+          <a class="link-arrow" href="menu.html">Browse full menu <span data-icon="arrowRight" data-size="16"></span></a>
+        </div>
+        <div id="homeError"></div>
+        <div class="food-grid" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <section class="section tight section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Find your craving</span>
+            <h2 class="section-title">Browse by category</h2>
+          </div>
+          <a class="link-arrow" href="menu.html">See everything <span data-icon="arrowRight" data-size="16"></span></a>
+        </div>
+        <div class="category-grid">
+          <a class="category-tile" href="menu.html?category=Pizza">
+            <img src="assets/food/pizza.jpg" alt="Pizza" loading="lazy">
+            <span>Pizza <span data-icon="chevronRight" data-size="15"></span></span>
+          </a>
+          <a class="category-tile" href="menu.html?category=Burger">
+            <img src="assets/food/burger.jpg" alt="Burgers" loading="lazy">
+            <span>Burger <span data-icon="chevronRight" data-size="15"></span></span>
+          </a>
+          <a class="category-tile" href="menu.html?category=Biryani">
+            <img src="assets/food/chicken-biryani.jpg" alt="Biryani" loading="lazy">
+            <span>Biryani <span data-icon="chevronRight" data-size="15"></span></span>
+          </a>
+          <a class="category-tile" href="menu.html?category=Sandwich">
+            <img src="assets/food/sandwich.jpg" alt="Sandwiches" loading="lazy">
+            <span>Sandwich <span data-icon="chevronRight" data-size="15"></span></span>
+          </a>
+          <a class="category-tile" href="menu.html?category=Snacks">
+            <img src="assets/food/fries.jpg" alt="Snacks" loading="lazy">
+            <span>Snacks <span data-icon="chevronRight" data-size="15"></span></span>
+          </a>
+          <a class="category-tile" href="menu.html?category=Rice%20%26%20Pasta">
+            <img src="assets/food/pasta.jpg" alt="Rice and pasta" loading="lazy">
+            <span>Rice &amp; Pasta <span data-icon="chevronRight" data-size="15"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">How it works</span>
+            <h2 class="section-title">From craving to counter in three steps</h2>
+            <p class="section-sub">No app installs, no account needed. Just pick your food and pay online.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="num">STEP 01</span>
+            <div class="icon" data-icon="utensils" data-size="22"></div>
+            <h3>Pick your dishes</h3>
+            <p>Browse the live menu, filter by veg or non-veg, and add everything you want to your cart.</p>
+          </div>
+          <div class="step-card">
+            <span class="num">STEP 02</span>
+            <div class="icon" data-icon="creditCard" data-size="22"></div>
+            <h3>Pay securely</h3>
+            <p>Complete payment with Razorpay test mode. Every transaction is verified on our server before your order is marked paid.</p>
+          </div>
+          <div class="step-card">
+            <span class="num">STEP 03</span>
+            <div class="icon" data-icon="timer" data-size="22"></div>
+            <h3>Skip the queue</h3>
+            <p>Get a unique bill number, follow the live status, and collect your food the moment it is ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Hungry already? Your next meal is a few clicks away.</h2>
+            <p>Freshly prepared food from the campus counter, with secure online payment and real-time pickup updates.</p>
+          </div>
+          <div class="hero-actions" style="margin:0">
+            <a class="btn btn-white btn-lg" href="menu.html">Order now <span data-icon="arrowRight" data-size="17"></span></a>
+            <a class="btn btn-outline btn-lg" href="track.html" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none">Track order</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

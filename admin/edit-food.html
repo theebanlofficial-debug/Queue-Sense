@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit food — QueueSense Admin</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2563FF">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="admin-body" data-admin-page="menu" data-admin-title="Edit food">
+  <div id="authGate" class="auth-gate" role="status" aria-live="polite">
+    <div class="auth-gate-inner">
+      <div class="loader-ring"></div>
+      <p>Checking your admin session…</p>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <aside class="sidebar" id="adminSidebar"></aside>
+
+    <div class="admin-main">
+      <header class="topbar" id="adminTopbar"></header>
+
+      <main class="admin-content">
+        <div class="page-title-row">
+          <div>
+            <h2>Edit menu item</h2>
+            <p>Update details, price or availability. Changes reach customers immediately.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline btn-sm" href="menu.html">
+              <span data-icon="arrowLeft" data-size="15"></span> Back to menu
+            </a>
+          </div>
+        </div>
+
+        <form id="foodForm" data-mode="edit" novalidate>
+          <div class="form-layout">
+            <section class="form-card">
+              <div class="form-card-head">
+                <h3>Dish details</h3>
+                <p>Editing an item never changes prices already recorded on past orders.</p>
+              </div>
+              <div class="form-card-body">
+                <div id="foodAlert" style="margin-bottom:18px"></div>
+
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <label for="foodName">Dish name</label>
+                    <input class="input" id="foodName" type="text" maxlength="80" autocomplete="off">
+                    <span class="error-text" id="nameError"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="foodCategory">Category</label>
+                    <input class="input" id="foodCategory" type="text" maxlength="40" list="categoryOptions" autocomplete="off">
+                    <datalist id="categoryOptions"></datalist>
+                    <span class="error-text" id="categoryError"></span>
+                  </div>
+
+                  <div class="field">
+                    <label for="foodPrice">Price (₹)</label>
+                    <input class="input" id="foodPrice" type="number" inputmode="decimal" min="1" max="100000" step="0.01">
+                    <span class="error-text" id="priceError"></span>
+                  </div>
+
+                  <div class="field span-2">
+                    <label for="foodDescription">Description</label>
+                    <textarea class="textarea" id="foodDescription" rows="4" maxlength="400"></textarea>
+                    <span class="hint"><span id="descCount">0</span> / 400 characters</span>
+                  </div>
+
+                  <div class="field">
+                    <label>Dietary type</label>
+                    <div class="switch-label">
+                      <button class="switch" type="button" role="switch" aria-checked="false" id="foodVeg" aria-label="Vegetarian dish"></button>
+                      <span id="foodVegLabel">Vegetarian</span>
+                    </div>
+                    <span class="hint">Turn off for non-vegetarian dishes.</span>
+                  </div>
+
+                  <div class="field">
+                    <label>Availability</label>
+                    <div class="switch-label">
+                      <button class="switch on" type="button" role="switch" aria-checked="true" id="foodAvailable" aria-label="Dish is available"></button>
+                      <span id="foodAvailableLabel">Available for ordering</span>
+                    </div>
+                    <span class="hint">Paused dishes stay visible but cannot be ordered.</span>
+                  </div>
+
+                  <div class="field span-2">
+                    <label for="foodImage">Food photo</label>
+                    <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload a food photo">
+                      <input type="file" id="foodImage" accept="image/jpeg,image/png,image/webp,image/avif">
+                      <div class="up-icon"><span data-icon="upload" data-size="21"></span></div>
+                      <strong>Click to upload or drag a photo here</strong>
+                      <span>JPEG, PNG, WebP or AVIF · maximum 5 MB</span>
+                    </div>
+                    <div id="imageChip" style="display:none;align-items:center;gap:10px;margin-top:10px">
+                      <span class="hint" id="imageChipName" style="flex:1;word-break:break-all"></span>
+                      <button class="btn btn-ghost btn-sm" type="button" id="removeImage" style="color:var(--error)">Remove</button>
+                    </div>
+                    <span class="error-text" id="imageError"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="form-actions">
+                <a class="btn btn-outline" href="menu.html">Cancel</a>
+                <button class="btn btn-primary" type="submit" id="foodSubmit" disabled>
+                  <span data-icon="check" data-size="16"></span> Save changes
+                </button>
+              </div>
+            </section>
+
+            <aside class="preview-card" aria-label="Live customer preview">
+              <div class="preview-head">Live customer preview</div>
+              <div class="preview-body">
+                <article class="food-card" style="box-shadow:none;border:1px solid var(--line);animation:none">
+                  <div class="food-media">
+                    <div class="food-placeholder"><span data-icon="utensils" data-size="30"></span></div>
+                    <img id="previewImage" alt="" style="display:none" decoding="async">
+                    <span class="diet-mark" id="previewDiet" role="img" aria-label="Vegetarian"></span>
+                    <span class="status-badge" id="previewStatus">Available</span>
+                  </div>
+                  <div class="food-body">
+                    <span class="food-cat" id="previewCategory">Menu</span>
+                    <h3 class="food-title" id="previewName">Loading…</h3>
+                    <p class="food-desc" id="previewDesc">Loading the dish…</p>
+                    <div class="food-foot">
+                      <span class="price" id="previewPrice">₹0<small>incl. GST</small></span>
+                      <span class="btn btn-primary add-btn" aria-hidden="true" style="pointer-events:none">Add</span>
+                    </div>
+                  </div>
+                </article>
+                <p class="text-xs text-muted" style="margin-top:14px">Replacing a photo uploads a new file and removes the previous image from storage.</p>
+              </div>
+            </aside>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin/food-form.js"></script>
+</body>
+</html>
