@@ -80,7 +80,9 @@ queuesense/
 │       ├── admin/          # admin console modules
 │       ├── cart.js, cart-page.js, checkout.js, ...
 │       └── ui.js, supabase.js, constants.js
-├── scripts/check.mjs       # local syntax + link checker
+├── scripts/
+│   ├── check.mjs           # local syntax + link checker
+│   └── dev.mjs             # dependency-free local server + API adapter
 ├── supabase/
 │   ├── schema.sql          # tables, RLS, triggers, storage bucket
 │   └── seed.sql            # 8 starter dishes
@@ -95,11 +97,11 @@ queuesense/
 
 ## 4. Prerequisites
 
-- Node.js **20 or newer** and npm
+- Node.js **22 or newer** and npm
 - A free [Supabase](https://supabase.com) project
 - A [Razorpay](https://razorpay.com) account with **Test Mode** API keys
 - A [Vercel](https://vercel.com) account (for deployment)
-- The Vercel CLI, used through `npx vercel` (no global install needed)
+- The Vercel CLI is optional and only needed for the CLI deployment route
 
 ---
 
@@ -194,16 +196,18 @@ For production, add the same keys in **Vercel → Project → Settings → Envir
 
 ```bash
 npm install
-npx vercel dev
+npm run dev
 ```
 
-The first run asks you to log in and link the folder; choose to create a new project and keep the project root as the current directory.
+The built-in Node server serves the storefront, admin pages, static assets and `/api/*` handlers. It loads `.env.local` automatically and does not require the Vercel CLI, a Vercel login or Windows symlink permissions.
 
 - Storefront: `http://localhost:3000`
 - Admin: `http://localhost:3000/admin/login.html`
 - API: `http://localhost:3000/api/config`
 
-> Open the site through `vercel dev`, not by double-clicking the HTML files. Browsers block ES modules over `file://`, and the checkout, tracking and admin pages need the `/api/*` functions.
+In Windows PowerShell, use `npm.cmd run dev` if the `npm.ps1` execution-policy message appears. Stop the server with `Ctrl+C`.
+
+> Open the site through the local server, not by double-clicking the HTML files. Browsers block ES modules over `file://`, and the checkout, tracking and admin pages need the `/api/*` handlers.
 
 Run the static checks any time:
 
@@ -213,14 +217,9 @@ npm run check
 
 This parses every JavaScript module with `node --check`, verifies local HTML links and module imports, rejects duplicate HTML ids, validates JSON files and scans browser code for server-secret names.
 
-### If `vercel dev` cannot read `.env.local`
+### Local environment file
 
-Link the project once and pull the environment:
-
-```bash
-npx vercel link
-npx vercel env pull .env.local
-```
+Copy `.env.example` to `.env.local`, add the values from section 7 and restart the server. `.env.local` is ignored by Git and is never served as a static file. To use a different environment file, set `QUEUESENSE_ENV_FILE` before starting the server.
 
 ---
 
@@ -322,7 +321,7 @@ Order statuses: `PLACED → CONFIRMED → PREPARING → READY → COMPLETED`; ca
 
 | Symptom | Fix |
 | --- | --- |
-| “QueueSense API is not reachable” | Run `npx vercel dev`; do not open HTML files directly. |
+| “QueueSense API is not reachable” | Run `npm run dev`; do not open HTML files directly. |
 | `configured: false` from `/api/config` | Add `SUPABASE_URL` and `SUPABASE_ANON_KEY` to `.env.local` and restart. |
 | `paymentsEnabled: false` | Add the service-role key and both Razorpay keys on the server. |
 | Admin login says “not an admin” | Promote the profile with the SQL in section 5.2 and retry. |

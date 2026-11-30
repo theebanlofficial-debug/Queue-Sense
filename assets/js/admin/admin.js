@@ -60,7 +60,7 @@ export async function requireAdmin() {
           <div class="empty-icon" style="margin-bottom:16px">${icon('shield', 26)}</div>
           <h2 style="font-size:19px;letter-spacing:-.02em">Admin console unavailable</h2>
           <p style="margin-top:8px">${escapeHtml(error.message || 'Could not verify your admin session.')}</p>
-          <p style="margin-top:8px">Make sure the app is running with <code>npx vercel dev</code> and Supabase environment variables are set.</p>
+          <p style="margin-top:8px">Make sure the app is running with <code>npm run dev</code> and Supabase environment variables are set.</p>
           <a class="btn btn-outline btn-sm" href="login.html" style="margin-top:18px">Retry sign in</a>
         </div>`;
     }

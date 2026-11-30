@@ -67,7 +67,7 @@ async function loadMenu() {
         steps: [
           'Create a Supabase project and run <code>supabase/schema.sql</code> followed by <code>supabase/seed.sql</code> in the SQL Editor.',
           'Copy <code>.env.example</code> to <code>.env.local</code> and add your project URL, anon key and service role key.',
-          'Start the app with <code>npx vercel dev</code> so the API routes are available.'
+          'Start the app with <code>npm run dev</code> so the API routes are available.'
         ]
       });
     } else {

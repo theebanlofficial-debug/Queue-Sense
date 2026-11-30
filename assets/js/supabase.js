@@ -23,7 +23,7 @@ export function loadConfig({ force = false } = {}) {
       configPromise = null;
       throw new SetupError(
         'The QueueSense API is not reachable.',
-        `${error.message}. Start the project with "npx vercel dev" instead of opening the HTML files directly.`
+        `${error.message}. Start the project with "npm run dev" instead of opening the HTML files directly.`
       );
     });
 

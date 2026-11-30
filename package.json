@@ -5,10 +5,10 @@
   "description": "QueueSense - Smart POS and online food ordering system for food courts",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
-    "dev": "vercel dev",
+    "dev": "node scripts/dev.mjs",
     "check": "node scripts/check.mjs"
   },
   "dependencies": {

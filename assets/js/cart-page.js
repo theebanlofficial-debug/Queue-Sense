@@ -50,7 +50,7 @@ async function boot() {
     blockedMessage = '';
     offlineMessage =
       error instanceof SetupError
-        ? 'Live menu data is unavailable. Start the app with "npx vercel dev" and check your Supabase configuration.'
+        ? 'Live menu data is unavailable. Start the app with "npm run dev" and check your Supabase configuration.'
         : `We could not refresh live prices. ${error.message || 'Please retry.'}`;
     render();
   }

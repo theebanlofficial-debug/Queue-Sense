@@ -105,7 +105,7 @@ async function init() {
     showAlert(
       'error',
       'Checkout is temporarily unavailable',
-      `${blockedMessage} Start the app with "npx vercel dev" and confirm your Supabase and Razorpay configuration.`
+      `${blockedMessage} Start the app with "npm run dev" and confirm your Supabase and Razorpay configuration.`
     );
     updatePayButton();
   }
