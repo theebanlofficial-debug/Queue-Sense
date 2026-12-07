@@ -15,7 +15,7 @@ import {
 } from '../ui.js';
 
 const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
-const NEXT_STATUS = { PLACED: 'CONFIRMED', CONFIRMED: 'PREPARING', PREPARING: 'READY', READY: 'COMPLETED' };
+const NEXT_STATUS = { PLACED: 'CONFIRMED', CONFIRMED: 'PREPARING', PREPARING: null, READY: 'COMPLETED' };
 const NEXT_LABEL = {
   CONFIRMED: 'Confirm order',
   PREPARING: 'Start preparing',
@@ -156,8 +156,8 @@ function render() {
   tbody.innerHTML = rows
     .map((order) => {
       const next = NEXT_STATUS[order.order_status];
-      const canAdvance = next && order.payment_status === 'PAID';
-      const advanceTitle = next && !canAdvance ? 'Forward status unlocks once payment is verified' : '';
+      const canAdvance = next && (order.payment_status === 'PAID' || !order.razorpay_order_id);
+      const advanceTitle = next && !canAdvance ? 'Forward status unlocks once online payment is verified' : '';
 
       return `
         <tr>
@@ -228,9 +228,11 @@ function openOrderModal(order) {
   const next = NEXT_STATUS[order.order_status];
   const payment = latestPayment(order);
   const items = Array.isArray(order.order_items) ? order.order_items : [];
+  const canAdvance = next && (order.payment_status === 'PAID' || !order.razorpay_order_id);
+  const canCancel = ACTIVE_STATUSES.includes(order.order_status);
 
   const warning =
-    order.payment_status !== 'PAID'
+    order.razorpay_order_id && order.payment_status !== 'PAID'
       ? `<div class="alert alert-warning" style="margin-bottom:16px">
           ${icon('alert', 17)}
           <div><strong>Payment not verified.</strong> Kitchen status can only move forward after the Razorpay payment is confirmed by the server.</div>
@@ -282,7 +284,7 @@ function openOrderModal(order) {
 
   const actions = [];
 
-  if (next && order.payment_status === 'PAID') {
+  if (next && canAdvance) {
     actions.push({
       label: NEXT_LABEL[next],
       variant: 'btn-primary',
@@ -293,7 +295,7 @@ function openOrderModal(order) {
     });
   }
 
-  if (next) {
+  if (canCancel) {
     actions.push({
       label: 'Cancel order',
       variant: 'btn-danger-soft',

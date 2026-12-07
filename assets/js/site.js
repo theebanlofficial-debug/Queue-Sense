@@ -56,7 +56,7 @@ function renderFooter() {
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html">${logoMark}<span>QueueSense<small>Smart food court</small></span></a>
-          <p class="footer-about">Fast, cashless ordering for campus food courts. Browse the menu, pay securely and pick up your order without standing in a queue.</p>
+          <p class="footer-about">Fast ordering for campus food courts. Browse the menu, place your order and pick it up without standing in a queue.</p>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
@@ -76,12 +76,12 @@ function renderFooter() {
           <a href="admin/login.html">Admin login</a>
           <a href="admin/index.html">Dashboard</a>
           <a href="admin/orders.html">Order queue</a>
-          <span class="footer-pill">${icon('shield', 12)} Razorpay verified payments</span>
+          <span class="footer-pill">${icon('shield', 12)} Counter pickup · Pay at counter</span>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© ${year} QueueSense. Built for faster food courts.</span>
-        <span class="footer-pill">${icon('lock', 12)} Secure checkout · Supabase + Razorpay</span>
+        <span class="footer-pill">${icon('lock', 12)} Secure ordering · Supabase</span>
       </div>
     </div>
   </footer>`;

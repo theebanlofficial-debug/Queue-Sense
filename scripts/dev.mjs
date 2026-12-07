@@ -6,6 +6,7 @@ import configHandler from '../api/config.js';
 import orderHandler from '../api/order.js';
 import ordersHandler from '../api/orders.js';
 import verifyPaymentHandler from '../api/verify-payment.js';
+import deviceReadyHandler from '../api/device-ready.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const envFile = process.env.QUEUESENSE_ENV_FILE || join(root, '.env.local');
@@ -22,7 +23,8 @@ const routes = new Map([
   ['/api/config', configHandler],
   ['/api/order', orderHandler],
   ['/api/orders', ordersHandler],
-  ['/api/verify-payment', verifyPaymentHandler]
+  ['/api/verify-payment', verifyPaymentHandler],
+  ['/api/device-ready', deviceReadyHandler]
 ]);
 const contentTypes = new Map([
   ['.html', 'text/html; charset=utf-8'],

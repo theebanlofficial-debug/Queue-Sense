@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout — QueueSense</title>
-  <meta name="description" content="Add your pickup details and pay securely with Razorpay.">
+  <meta name="description" content="Add your pickup details and get your bill number instantly.">
   <meta name="theme-color" content="#2563FF">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
       <div class="container">
         <span class="eyebrow"><span class="eyebrow-dot"></span> Checkout</span>
         <h1>Almost there</h1>
-        <p>Add your pickup details, then pay securely. Your food is prepared once payment is verified.</p>
+        <p>Add your pickup details and get your bill number straight away. Show it at the counter to collect your order.</p>
       </div>
     </section>
 
@@ -31,7 +31,7 @@
           <span class="step-divider"></span>
           <div class="step active"><span class="step-num">2</span> Details</div>
           <span class="step-divider"></span>
-          <div class="step"><span class="step-num">3</span> Payment</div>
+          <div class="step"><span class="step-num">3</span> Bill</div>
         </div>
 
         <div id="checkoutContent">
@@ -57,30 +57,14 @@
                       <span class="error-text" id="phoneError"></span>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              <div class="panel" style="margin-top:20px">
-                <div class="panel-head"><h2>Payment method</h2></div>
-                <div class="panel-body">
-                  <label class="payment-option" for="paymentRazorpay">
-                    <input type="radio" id="paymentRazorpay" name="paymentMethod" value="razorpay" checked>
-                    <div style="flex:1">
-                      <div class="pay-title">Razorpay secure checkout <span class="test-pill">Test mode</span></div>
-                      <div class="pay-sub">UPI, cards, netbanking and wallets. Payment opens in Razorpay's secure window.</div>
-                    </div>
-                    <span style="color:var(--primary)" data-icon="creditCard" data-size="22"></span>
-                  </label>
-                  <div class="secure-badges">
-                    <span data-icon="lock" data-size="13">Encrypted checkout</span>
-                    <span data-icon="shield" data-size="13">Server-side signature verification</span>
-                    <span data-icon="checkCircle" data-size="13">Order created after validation</span>
-                  </div>
-                  <div id="paymentsNotice" style="margin-top:16px"></div>
-                  <button class="btn btn-primary btn-block btn-lg" id="payButton" type="submit" style="margin-top:18px">
-                    <span data-icon="lock" data-size="16"></span> Pay securely
+                  <button class="btn btn-primary btn-block btn-lg" id="orderButton" type="submit" style="margin-top:18px">
+                    <span data-icon="receipt" data-size="16"></span> Place order
                   </button>
-                  <div class="secure-note"><span data-icon="lock" data-size="12"></span> Card details are entered only on Razorpay. QueueSense never stores them.</div>
+                  <div class="summary-note" style="margin-top:14px">
+                    <span data-icon="receipt" data-size="14"></span>
+                    <span>Your bill number appears immediately after the order is saved.</span>
+                  </div>
                 </div>
               </div>
             </form>
@@ -103,14 +87,6 @@
   </main>
 
   <div id="site-footer"></div>
-
-  <div class="auth-gate hidden" id="paymentOverlay" aria-live="assertive">
-    <div class="auth-gate-inner">
-      <div class="loader-ring"></div>
-      <h3 id="overlayTitle" style="font-size:18px;letter-spacing:-.02em">Verifying your payment…</h3>
-      <p id="overlayText" style="margin-top:6px">Please keep this page open while we confirm the transaction with Razorpay.</p>
-    </div>
-  </div>
 
   <script type="module" src="assets/js/checkout.js"></script>
 </body>

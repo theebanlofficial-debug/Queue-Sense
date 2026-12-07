@@ -57,6 +57,7 @@ export default withApi(async (req, res) => {
       payment_status: order.payment_status,
       order_status: order.order_status,
       payment_reference: order.payment_reference,
+      razorpay_order_id: order.razorpay_order_id,
       created_at: order.created_at,
       updated_at: order.updated_at,
       items: (items || []).map((item) => ({

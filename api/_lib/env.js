@@ -4,6 +4,7 @@ export function getServerConfig() {
   const supabaseServiceRoleKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const razorpayKeyId = (process.env.RAZORPAY_KEY_ID || '').trim();
   const razorpayKeySecret = (process.env.RAZORPAY_KEY_SECRET || '').trim();
+  const deviceApiKey = (process.env.DEVICE_API_KEY || '').trim();
 
   let taxRate = Number(process.env.TAX_RATE ?? 0.05);
   if (!Number.isFinite(taxRate) || taxRate < 0 || taxRate > 0.5) taxRate = 0.05;
@@ -14,6 +15,7 @@ export function getServerConfig() {
     supabaseServiceRoleKey,
     razorpayKeyId,
     razorpayKeySecret,
+    deviceApiKey,
     taxRate
   };
 }

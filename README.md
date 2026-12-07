@@ -209,6 +209,17 @@ In Windows PowerShell, use `npm.cmd run dev` if the `npm.ps1` execution-policy m
 
 > Open the site through the local server, not by double-clicking the HTML files. Browsers block ES modules over `file://`, and the checkout, tracking and admin pages need the `/api/*` handlers.
 
+### Run from Eclipse
+
+This is a Node.js web application, not a Java/Swing/JavaFX application, so Eclipse cannot launch it with a Java main class. The repository includes a generic Eclipse project and an External Tools launch configuration for the existing backend:
+
+1. In Eclipse, choose **File → Import → General → Existing Projects into Workspace** and select the project folder.
+2. Choose **File → Import → Run/Debug → Launch Configurations** and select `QueueSense Dev Server.launch`.
+3. Run **QueueSense Dev Server** from **Run → External Tools**. The Eclipse Console shows the server output.
+4. Open `http://localhost:3000/admin/login.html` in a browser and sign in with an admin account from Supabase Auth.
+
+The launch configuration runs `npm run dev`, which loads `.env.local`, serves the static pages and exposes `/api/config`, `/api/orders`, `/api/order` and `/api/verify-payment`. The admin dashboard itself reads and writes through the authenticated Supabase client and its Realtime channels; there are no separate admin API routes to configure.
+
 Run the static checks any time:
 
 ```bash

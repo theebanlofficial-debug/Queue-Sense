@@ -1,7 +1,7 @@
 import { mountSite } from './site.js';
 import { getSupabase, fetchPublicConfig, callApi, SetupError } from './supabase.js';
 import { getCart, reconcileCart, clearCart, cartTotals } from './cart.js';
-import { rememberOrder, updateRememberedOrder, rememberTracking, getLastOrder } from './orders-store.js';
+import { rememberOrder, rememberTracking, getLastOrder } from './orders-store.js';
 import {
   icon,
   money,
@@ -18,24 +18,17 @@ const content = document.getElementById('checkoutContent');
 const form = document.getElementById('checkoutForm');
 const summary = document.getElementById('checkoutSummary');
 const alertHost = document.getElementById('checkoutAlert');
-const paymentsNotice = document.getElementById('paymentsNotice');
-const payButton = document.getElementById('payButton');
+const orderButton = document.getElementById('orderButton');
 const nameInput = document.getElementById('customerName');
 const phoneInput = document.getElementById('customerPhone');
 const nameError = document.getElementById('nameError');
 const phoneError = document.getElementById('phoneError');
-const overlay = document.getElementById('paymentOverlay');
-const overlayTitle = document.getElementById('overlayTitle');
-const overlayText = document.getElementById('overlayText');
 
 let items = getCart();
 let taxRate = 0.05;
 let config = null;
-let paymentsReady = false;
 let blockedMessage = '';
 let submitting = false;
-let currentOrder = null;
-let currentCustomer = { name: '', phone: '' };
 
 if (!items.length) {
   renderEmptyCart();
@@ -76,38 +69,16 @@ async function init() {
     }
 
     renderSummary();
-    updatePayButton();
-
-    paymentsReady = Boolean(config.paymentsEnabled && config.razorpayKeyId);
-    if (!paymentsReady) {
-      paymentsNotice.innerHTML = `
-        <div class="alert alert-warning">
-          ${icon('alert', 18)}
-          <div><strong>Online payment is not configured.</strong> Add your Razorpay test keys to <code>.env.local</code>, restart the dev server, then reload this page.</div>
-        </div>`;
-      updatePayButton();
-      return;
-    }
-
-    const loaded = await loadRazorpayScript();
-    if (!loaded) {
-      paymentsReady = false;
-      showAlert(
-        'error',
-        'Payment window could not load',
-        'The Razorpay checkout script was blocked or is offline. Check your internet connection and reload the page.'
-      );
-    }
-    updatePayButton();
+    updateOrderButton();
   } catch (error) {
     blockedMessage = error instanceof SetupError ? error.message : `Live prices could not be verified. ${error.message || ''}`;
     renderSummary();
     showAlert(
       'error',
       'Checkout is temporarily unavailable',
-      `${blockedMessage} Start the app with "npm run dev" and confirm your Supabase and Razorpay configuration.`
+      `${blockedMessage} Start the app with "npm run dev" and confirm your Supabase configuration.`
     );
-    updatePayButton();
+    updateOrderButton();
   }
 }
 
@@ -148,25 +119,14 @@ function renderSummary() {
     <div class="sum-row"><span>Pickup at counter</span><span style="color:var(--success)">Free</span></div>
     <div class="sum-total"><span>Total payable</span><strong>${money(totals.total)}</strong></div>
     <div class="summary-note">
-      ${icon('timer', 16)}
-      <span>Orders are prepared after payment verification. Show your bill number at the counter for pickup.</span>
+      ${icon('receipt', 16)}
+      <span>Your bill number appears immediately after the order is saved. Show it at the counter for pickup.</span>
     </div>`;
-
-  updatePayButtonLabel(totals.total);
 }
 
-function updatePayButtonLabel(total) {
-  if (!payButton) return;
-  const totals = cartTotals(items, taxRate);
-  const value = Number.isFinite(total) ? total : totals.total;
-  payButton.innerHTML = `${icon('lock', 16)} Pay ${money(value)} securely`;
-}
-
-function updatePayButton() {
-  if (!payButton) return;
-  const totals = cartTotals(items, taxRate);
-  updatePayButtonLabel(totals.total);
-  payButton.disabled = submitting || Boolean(blockedMessage) || !paymentsReady;
+function updateOrderButton() {
+  if (!orderButton) return;
+  orderButton.disabled = submitting || Boolean(blockedMessage);
 }
 
 function showAlert(type, title, message, extra = '') {
@@ -230,14 +190,13 @@ function validate() {
 
 async function onSubmit(event) {
   event.preventDefault();
-  if (submitting || blockedMessage || !paymentsReady) return;
+  if (submitting || blockedMessage) return;
 
   const { ok, name, phone } = validate();
   if (!ok) return;
 
-  currentCustomer = { name, phone };
   submitting = true;
-  setButtonLoading(payButton, true, 'Creating order…');
+  setButtonLoading(orderButton, true, 'Creating order…');
 
   try {
     const response = await callApi('/api/orders', {
@@ -245,154 +204,27 @@ async function onSubmit(event) {
       body: {
         customerName: name,
         customerPhone: phone,
-        items: items.map((item) => ({ menuItemId: item.id, quantity: item.quantity }))
+        items: items.map((item) => ({ menuItemId: item.id, quantity: item.quantity })),
+        paymentMode: 'cash'
       }
     });
 
     const order = response.order;
-    currentOrder = order;
-
     rememberOrder({ ...order, customer_phone: phone });
     rememberTracking({ bill_number: order.bill_number, customer_phone: phone });
+    clearCart();
 
-    openRazorpay(order, response.payment);
+    window.location.replace(`payment-result.html?bill=${encodeURIComponent(order.bill_number)}`);
   } catch (error) {
     submitting = false;
-    setButtonLoading(payButton, false);
-    updatePayButton();
+    setButtonLoading(orderButton, false);
+    updateOrderButton();
     showAlert(
       'error',
-      'We could not start your order',
+      'We could not place your order',
       error.message || 'Please try again.',
       error.status === 409 ? '<a class="btn btn-sm btn-outline" href="cart.html">Update cart</a>' : ''
     );
     toast(error.message || 'Could not create the order', 'error');
   }
-}
-
-function openRazorpay(order, payment) {
-  if (!window.Razorpay) {
-    handlePaymentIssue(order, 'The Razorpay checkout window is unavailable. Reload the page and try again.', 'error');
-    return;
-  }
-
-  try {
-    const checkout = new window.Razorpay({
-      key: payment.key_id,
-      amount: payment.amount,
-      currency: payment.currency || 'INR',
-      name: 'QueueSense',
-      description: `Order ${order.bill_number}`,
-      order_id: payment.razorpay_order_id,
-      prefill: { name: currentCustomer.name, contact: currentCustomer.phone },
-      notes: { bill_number: order.bill_number },
-      theme: { color: '#2563FF' },
-      retry: { enabled: true },
-      handler: (result) => verifyPayment(order, result),
-      modal: {
-        escape: true,
-        confirm_close: true,
-        ondismiss: () => {
-          submitting = false;
-          setButtonLoading(payButton, false);
-          updatePayButton();
-          showAlert(
-            'warning',
-            'Payment window closed',
-            `Order ${order.bill_number} is saved as pending. It has not been marked paid.`,
-            '<a class="btn btn-sm btn-outline" href="track.html">View order status</a>'
-          );
-        }
-      }
-    });
-
-    checkout.on('payment.failed', (failure) => {
-      submitting = false;
-      setButtonLoading(payButton, false);
-      updatePayButton();
-      const reason = failure?.error?.description || 'The payment attempt failed.';
-      showAlert(
-        'error',
-        'Payment failed',
-        `${reason} Order ${order.bill_number} is still pending and was not marked paid.`,
-        '<a class="btn btn-sm btn-outline" href="track.html">View order status</a>'
-      );
-    });
-
-    checkout.open();
-    setButtonLoading(payButton, false);
-    submitting = false;
-    updatePayButton();
-  } catch (error) {
-    handlePaymentIssue(order, error.message || 'Could not open the payment window.', 'error');
-  }
-}
-
-function handlePaymentIssue(order, message, type) {
-  submitting = false;
-  setButtonLoading(payButton, false);
-  updatePayButton();
-  showAlert({
-    warning: 'warning',
-    error: 'error'
-  }[type] || 'error', type === 'warning' ? 'Payment not completed' : 'Payment window error', `${message} Order ${order.bill_number} is saved as pending.`, '<a class="btn btn-sm btn-outline" href="track.html">View order status</a>');
-}
-
-async function verifyPayment(order, razorpayResponse) {
-  showOverlay('Verifying your payment…', 'Confirming the transaction signature with Razorpay. Please keep this page open.');
-
-  try {
-    const result = await callApi('/api/verify-payment', {
-      method: 'POST',
-      body: {
-        razorpay_order_id: razorpayResponse.razorpay_order_id,
-        razorpay_payment_id: razorpayResponse.razorpay_payment_id,
-        razorpay_signature: razorpayResponse.razorpay_signature
-      }
-    });
-
-    updateRememberedOrder(order.bill_number, {
-      payment_status: 'PAID',
-      order_status: result.order?.order_status || 'PLACED'
-    });
-
-    clearCart();
-    window.location.replace(`payment-result.html?bill=${encodeURIComponent(order.bill_number)}`);
-  } catch (error) {
-    hideOverlay();
-    submitting = false;
-    setButtonLoading(payButton, false);
-    updatePayButton();
-    showAlert(
-      'error',
-      'Payment could not be verified',
-      `${error.message || 'Verification failed.'} Order ${order.bill_number} was saved but remains pending.`,
-      '<a class="btn btn-sm btn-outline" href="track.html">View order status</a>'
-    );
-    toast('Payment verification failed. Your order is pending.', 'error');
-  }
-}
-
-function showOverlay(title, text) {
-  if (!overlay) return;
-  overlayTitle.textContent = title;
-  overlayText.textContent = text;
-  overlay.classList.remove('hidden');
-}
-
-function hideOverlay() {
-  overlay?.classList.add('hidden');
-}
-
-function loadRazorpayScript() {
-  return new Promise((resolve) => {
-    if (window.Razorpay) return resolve(true);
-    const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.async = true;
-    script.onload = () => resolve(Boolean(window.Razorpay));
-    script.onerror = () => resolve(false);
-    document.head.appendChild(script);
-    setTimeout(() => resolve(Boolean(window.Razorpay)), 9000);
-  });
 }

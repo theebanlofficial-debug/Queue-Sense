@@ -18,20 +18,20 @@ const phone = fallbackOrder?.customer_phone || lastOrder?.customer_phone || '';
 if (!billNumber || !phone) {
   renderLookup();
 } else {
-  loadOrder(1);
+  loadOrder();
 }
 
-function showLoading(message = 'Confirming your payment') {
+function showLoading(message = 'Loading your order') {
   host.innerHTML = `
     <div class="result-card">
       <div class="loader-ring"></div>
       <h1 style="font-size:21px">${escapeHtml(message)}</h1>
-      <p>Fetching the verified order details from our server…</p>
+      <p>Fetching your order details from our server…</p>
     </div>`;
 }
 
-async function loadOrder(attempt) {
-  showLoading(attempt > 1 ? 'Waiting for payment confirmation' : 'Confirming your payment');
+async function loadOrder() {
+  showLoading('Loading your order');
   try {
     const data = await callApi(`/api/order?bill=${encodeURIComponent(billNumber)}&phone=${encodeURIComponent(phone)}`);
     const order = data.order;
@@ -41,11 +41,6 @@ async function loadOrder(attempt) {
       order_status: order.order_status
     });
     rememberTracking({ bill_number: order.bill_number, customer_phone: phone });
-
-    if (order.payment_status === 'PENDING' && attempt < 3) {
-      setTimeout(() => loadOrder(attempt + 1), 1600);
-      return;
-    }
 
     renderResult(order);
   } catch (error) {
@@ -57,15 +52,16 @@ function renderResult(order) {
   const paid = order.payment_status === 'PAID';
   const cancelled = order.order_status === 'CANCELLED';
   const pending = !paid && !cancelled;
+  const isCashOrder = !order.razorpay_order_id;
 
   const iconClass = paid ? '' : pending ? 'pending' : 'error';
-  const iconName = paid ? 'checkCircle' : 'clock';
-  const title = paid ? 'Payment confirmed' : cancelled ? 'Order cancelled' : 'Payment pending';
+  const iconName = paid ? 'checkCircle' : pending ? 'receipt' : 'clock';
+  const title = paid ? 'Payment confirmed' : cancelled ? 'Order cancelled' : 'Order placed';
   const subtitle = paid
     ? `Thank you, ${escapeHtml(order.customer_name.split(' ')[0])}. Your order is in the kitchen queue.`
     : cancelled
-      ? 'This order was cancelled by the counter. No payment has been captured.'
-      : 'We have saved your order, but the payment has not been confirmed yet.';
+      ? 'This order was cancelled by the counter.'
+      : `Thank you, ${escapeHtml(order.customer_name.split(' ')[0])}. Show bill ${escapeHtml(order.bill_number)} at the counter to collect your order.`;
 
   host.innerHTML = `
     <div class="result-card">
@@ -94,10 +90,20 @@ function renderResult(order) {
             ${icon('checkCircle', 18)}
             <div><strong>Payment verified on the server.</strong> Show bill ${escapeHtml(order.bill_number)} at the pickup counter when your order is ready.</div>
           </div>`
-        : `<div class="alert alert-warning" style="margin-top:18px;text-align:left">
-            ${icon('alert', 18)}
-            <div><strong>Do not pay again.</strong> If money was deducted, show bill ${escapeHtml(order.bill_number)} at the counter and the staff will verify it with the payment reference.</div>
-          </div>`}
+        : cancelled
+          ? `<div class="alert alert-error" style="margin-top:18px;text-align:left">
+              ${icon('alert', 18)}
+              <div><strong>Order cancelled.</strong> Please speak to the counter if you need help.</div>
+            </div>`
+          : isCashOrder
+            ? `<div class="alert alert-info" style="margin-top:18px;text-align:left">
+                ${icon('info', 18)}
+                <div><strong>Payment is due at the counter.</strong> Show bill ${escapeHtml(order.bill_number)} when collecting your order.</div>
+              </div>`
+            : `<div class="alert alert-warning" style="margin-top:18px;text-align:left">
+                ${icon('alert', 18)}
+                <div><strong>Do not pay again.</strong> If money was deducted, show bill ${escapeHtml(order.bill_number)} at the counter and the staff will verify it with the payment reference.</div>
+              </div>`}
 
       <div class="result-details">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px">
@@ -115,7 +121,7 @@ function renderResult(order) {
           .join('')}
         <div class="sum-row" style="margin-top:10px"><span>Subtotal</span><span>${money(order.subtotal)}</span></div>
         <div class="sum-row"><span>GST</span><span>${money(order.tax)}</span></div>
-        <div class="sum-total"><span>Total paid</span><strong>${money(order.total_amount)}</strong></div>
+        <div class="sum-total"><span>${paid ? 'Total paid' : 'Total payable'}</span><strong>${money(order.total_amount)}</strong></div>
         ${order.payment_reference
           ? `<div class="detail-row" style="margin-top:12px"><span>Payment reference</span><strong class="mono" style="font-size:11.5px">${escapeHtml(order.payment_reference)}</strong></div>`
           : ''}

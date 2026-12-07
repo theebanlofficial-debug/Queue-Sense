@@ -9,11 +9,18 @@ export default withApi(async (req, res) => {
   requireMethod(req, 'POST');
 
   const config = getServerConfig();
-  if (!config.razorpayKeyId || !config.razorpayKeySecret || !config.supabaseServiceRoleKey) {
+  const body = await readJsonBody(req);
+  const paymentMode = String(body.paymentMode || 'cash').trim().toLowerCase();
+
+  if (!['cash', 'online'].includes(paymentMode)) {
+    throw new ApiError(400, 'Unsupported payment mode.');
+  }
+  if (!config.supabaseServiceRoleKey) {
+    throw new ApiError(503, 'Order processing is not configured on this deployment.');
+  }
+  if (paymentMode === 'online' && (!config.razorpayKeyId || !config.razorpayKeySecret)) {
     throw new ApiError(503, 'Online payments are not configured on this deployment.');
   }
-
-  const body = await readJsonBody(req);
 
   const customerName = String(body.customerName || '')
     .replace(/[\u0000-\u001f]/g, ' ')
@@ -111,6 +118,24 @@ export default withApi(async (req, res) => {
   if (itemsError) {
     await db.from('orders').delete().eq('id', order.id);
     throw itemsError;
+  }
+
+  if (paymentMode === 'cash') {
+    return sendJson(res, 201, {
+      order: {
+        id: order.id,
+        bill_number: order.bill_number,
+        customer_name: order.customer_name,
+        customer_phone: order.customer_phone,
+        subtotal: Number(order.subtotal),
+        tax: Number(order.tax),
+        total_amount: Number(order.total_amount),
+        payment_status: order.payment_status,
+        order_status: order.order_status,
+        created_at: order.created_at
+      },
+      payment: null
+    });
   }
 
   try {

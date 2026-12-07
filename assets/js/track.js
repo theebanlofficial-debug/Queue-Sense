@@ -198,12 +198,19 @@ function renderOrder(order) {
         </div>`
       : '';
 
+  const isCashOrder = !order.razorpay_order_id;
+
   const paymentAlert =
     order.payment_status !== 'PAID' && !cancelled
-      ? `<div class="alert alert-warning" style="margin-top:16px">
-          ${icon('alert', 18)}
-          <div><strong>Payment not verified yet.</strong> Do not pay again. Show this bill at the counter if you completed a payment.</div>
-        </div>`
+      ? isCashOrder
+        ? `<div class="alert alert-info" style="margin-top:16px">
+            ${icon('info', 18)}
+            <div><strong>Payment is due at the counter.</strong> Show bill ${escapeHtml(order.bill_number)} when collecting your order.</div>
+          </div>`
+        : `<div class="alert alert-warning" style="margin-top:16px">
+            ${icon('alert', 18)}
+            <div><strong>Payment not verified yet.</strong> Do not pay again. Show this bill at the counter if you completed a payment.</div>
+          </div>`
       : '';
 
   resultHost.innerHTML = `
@@ -261,8 +268,8 @@ function renderOrder(order) {
           <div class="detail-list">
             <div class="detail-row"><span>Payment status</span><span>${paymentPill(order.payment_status)}</span></div>
             <div class="detail-row"><span>Order status</span><span>${statusPill(order.order_status)}</span></div>
-            <div class="detail-row"><span>Method</span><strong>${order.payment?.payment_method ? escapeHtml(String(order.payment.payment_method).toUpperCase()) : 'Razorpay'}</strong></div>
-            <div class="detail-row"><span>Transaction ID</span><strong class="mono" style="font-size:11px;max-width:170px;overflow-wrap:anywhere">${escapeHtml(order.payment_reference || 'Awaiting verification')}</strong></div>
+            <div class="detail-row"><span>Method</span><strong>${order.razorpay_order_id ? 'Razorpay' : 'Cash at counter'}</strong></div>
+            <div class="detail-row"><span>Transaction ID</span><strong class="mono" style="font-size:11px;max-width:170px;overflow-wrap:anywhere">${escapeHtml(order.razorpay_order_id ? order.payment_reference || 'Awaiting verification' : 'Not applicable')}</strong></div>
             <div class="detail-row"><span>Placed</span><strong>${formatDateTime(order.created_at)}</strong></div>
           </div>
           <div class="summary-note" style="margin-top:16px">
