@@ -9,3 +9,6 @@ Thumbs.db
 npm-debug.log*
 .vercel
 .env*
+
+# Device credentials (ESP32)
+hardware/**/secrets.h

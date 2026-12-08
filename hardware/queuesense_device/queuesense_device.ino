@@ -18,6 +18,7 @@
 //   4. Fill in WIFI_SSID, WIFI_PASS, DEVICE_KEY below, then Upload.
 
 #include <WiFi.h>
+#include <WiFiClientSecure.h>
 #include <HTTPClient.h>
 #include <Wire.h>
 #include <Adafruit_GFX.h>
@@ -25,12 +26,12 @@
 #include <Keypad.h>
 #include <time.h>
 
-// ================= EDIT THESE 4 VALUES =================
-const char* WIFI_SSID  = "Nothing";     // same WiFi as the PC running QueueSense
-const char* WIFI_PASS  = "12345678"; // must be a WiFi WITH internet (NTP needed)
-const char* SERVER_URL = "https://queue-sense-eight.vercel.app/api/device-ready"; // your PC's LAN IP
-const char* DEVICE_KEY = "9cf289ee6dc78368f4cb35c9fcacce68c03acb462d36076bef6b9e5d9fe3f796"; // the DEVICE_API_KEY value from .env.local
-// =======================================================
+// Credentials live in secrets.h next to this sketch (WIFI_SSID, WIFI_PASS,
+// DEVICE_KEY). Copy secrets.h.example to secrets.h and fill it in.
+// secrets.h is git-ignored so real values never reach GitHub.
+#include "secrets.h"
+
+const char* SERVER_URL = "https://queue-sense-eight.vercel.app/api/device-ready"; // QueueSense API
 
 #define OLED_ADDR 0x3C   // try 0x3D if the screen stays blank
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
@@ -127,9 +128,11 @@ void submit() {
   Serial.println("POST " + bill);
 
   HTTPClient http;
-  http.begin(SERVER_URL);
+  WiFiClientSecure secure;
+  secure.setInsecure();  // accept the server's TLS certificate without a CA bundle
+  http.begin(secure, SERVER_URL);
   http.addHeader("Content-Type", "application/json");
-  http.setTimeout(10000);
+  http.setTimeout(15000);
   String body = "{\"deviceKey\":\"" + String(DEVICE_KEY) + "\",\"billNumber\":\"" + bill + "\"}";
   int code = http.POST(body);
   String response = http.getString();
@@ -146,7 +149,7 @@ void submit() {
   } else if (code == 409) {
     show("WRONG STAGE", "Order is not PREPARING yet");
   } else if (code < 0) {
-    show("NO SERVER", "Check PC IP + firewall, press # again");
+    show("NO SERVER", "Check WiFi internet, press # again");
   } else {
     show("ERROR " + String(code), response.substring(0, 40));
   }
